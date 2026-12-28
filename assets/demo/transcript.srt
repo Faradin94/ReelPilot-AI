@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:02,740
+Creators waste time reviewing every minute of the
+
+2
+00:00:02,740 --> 00:00:05,200
+long podcast, the first step is to measure
+
+3
+00:00:05,200 --> 00:00:07,300
+which part of the workflow takes the most
+
+4
+00:00:07,300 --> 00:00:08,000
+time.
+
+5
+00:00:09,000 --> 00:00:11,980
+Start with one bottleneck, use a timestamp transcript
+
+6
+00:00:11,980 --> 00:00:14,520
+to identify short moments with a clear idea
+
+7
+00:00:14,520 --> 00:00:16,000
+and a useful conclusion.
+
+8
+00:00:16,980 --> 00:00:19,680
+Then build a small repeatable process, review the
+
+9
+00:00:19,680 --> 00:00:22,760
+clip for accuracy, prepare captions, and check the
+
+10
+00:00:22,760 --> 00:00:24,480
+final video before publication.
+
+11
+00:00:25,260 --> 00:00:28,040
+The goal is not to promise viral videos,
+
+12
+00:00:28,340 --> 00:00:30,700
+measure the actual time saved and ask your
+
+13
+00:00:30,700 --> 00:00:33,280
+customers whether the delivered clips are useful.
+
+14
+00:00:34,380 --> 00:00:36,520
+Before you sell a product, speak to five
+
+15
+00:00:36,520 --> 00:00:40,140
+potential customers, ask about their current process editing
+
+16
+00:00:40,140 --> 00:00:42,300
+costs and delivery deadlines.
+
+17
+00:00:43,540 --> 00:00:46,520
+Build one prototype around a measurable problem, test
+
+18
+00:00:46,520 --> 00:00:49,780
+it with authorized content, collect feedback, and improve
+
+19
+00:00:49,780 --> 00:00:50,540
+the results.
+
+20
+00:00:51,160 --> 00:00:53,960
+Keep the final review with a human, confirmed
+
+21
+00:00:53,960 --> 00:00:57,540
+names, dates, technical terms, and any numbers in
+
+22
+00:00:57,540 --> 00:00:58,220
+the transcript.
+
+23
+00:00:59,580 --> 00:01:01,980
+Save the short video with its subtitle, fellow
+
+24
+00:01:01,980 --> 00:01:05,260
+and delivery manifest, reliable process is much more
+
+25
+00:01:05,260 --> 00:01:07,100
+valuable than an verified promise.

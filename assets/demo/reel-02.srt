@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,740
+Creators waste time reviewing every minute of the
+
+2
+00:00:02,740 --> 00:00:05,200
+long podcast, the first step is to measure
+
+3
+00:00:05,200 --> 00:00:07,300
+which part of the workflow takes the most
+
+4
+00:00:07,300 --> 00:00:08,000
+time.
+
+5
+00:00:09,000 --> 00:00:11,980
+Start with one bottleneck, use a timestamp transcript
+
+6
+00:00:11,980 --> 00:00:14,520
+to identify short moments with a clear idea
+
+7
+00:00:14,520 --> 00:00:16,000
+and a useful conclusion.
+
+8
+00:00:16,980 --> 00:00:19,680
+Then build a small repeatable process, review the
+
+9
+00:00:19,680 --> 00:00:22,760
+clip for accuracy, prepare captions, and check the
+
+10
+00:00:22,760 --> 00:00:24,480
+final video before publication.
