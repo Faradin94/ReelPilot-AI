@@ -1,0 +1,76 @@
+[
+  {
+    "check": "Local HTTP UI assets and engine readiness",
+    "result": "PASS"
+  },
+  {
+    "check": "Session token, cross-origin and Host request validation",
+    "result": "PASS"
+  },
+  {
+    "check": "Original sample creation, 18 transcript cues, automatic offline analysis",
+    "result": "PASS",
+    "candidates": 3
+  },
+  {
+    "check": "Source preview streaming with byte-range support",
+    "result": "PASS"
+  },
+  {
+    "check": "Grounded ChatGPT prompt, import of fixture JSON, rejection of fabricated boundary",
+    "result": "PASS"
+  },
+  {
+    "check": "Review title update, approval persistence and automatic reranking",
+    "result": "PASS"
+  },
+  {
+    "check": "Async render queue, vertical MP4s, subtitles & brand, audio-stream retention, preview download, CSV and JSON manifests",
+    "result": "PASS",
+    "outputs": [
+      {
+        "title": "Reviewed candidate",
+        "requested_seconds": 48.0,
+        "actual_seconds": 48.0,
+        "width": 720,
+        "height": 1280,
+        "caption_cues": 6,
+        "audio_stream": true,
+        "mp4_bytes": 231519
+      },
+      {
+        "title": "Want to create more content without working longer hours?",
+        "requested_seconds": 48.0,
+        "actual_seconds": 48.0,
+        "width": 720,
+        "height": 1280,
+        "caption_cues": 6,
+        "audio_stream": true,
+        "mp4_bytes": 232707
+      },
+      {
+        "title": "Here is a simple content review checklist to protect your audience and your brand",
+        "requested_seconds": 48.0,
+        "actual_seconds": 48.0,
+        "width": 720,
+        "height": 1280,
+        "caption_cues": 6,
+        "audio_stream": true,
+        "mp4_bytes": 221403
+      }
+    ]
+  },
+  {
+    "check": "New project, raw video upload, transcript analysis and square 480\u00d7480 export",
+    "result": "PASS",
+    "seconds": 48.0
+  },
+  {
+    "check": "Project and review state persisted in local JSON",
+    "result": "PASS"
+  },
+  {
+    "check": "Paid API rejected and local transcription confirmation gate",
+    "result": "PASS"
+  }
+]

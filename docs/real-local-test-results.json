@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "source_seconds": 67.917,
+  "test_fixture": "Original synthetic spoken audio (Flite), not customer footage",
+  "speech_model": "faster-whisper tiny INT8 CPU",
+  "llm": "Qwen2.5 1.5B Instruct Q4_K_M CPU via llama-cpp-python",
+  "word_error_rate": 0.0361,
+  "reference_words": 166,
+  "recognition_words": 165,
+  "timestamped_cues": 25,
+  "actual_language": "en",
+  "seconds_elapsed": 35.55,
+  "clips": [
+    {
+      "title": "Content Production 101: Practical Tips for Creators",
+      "start": 28.34,
+      "end": 67.1,
+      "actual_duration": 38.833,
+      "width": 720,
+      "height": 1280,
+      "caption_cues": 14,
+      "score": 95,
+      "origin": "Local Qwen"
+    },
+    {
+      "title": "Creators waste time reviewing every minute of the long podcast, the first step\u2026",
+      "start": 0.0,
+      "end": 24.48,
+      "actual_duration": 24.5,
+      "width": 720,
+      "height": 1280,
+      "caption_cues": 10,
+      "score": 90,
+      "origin": "Local Qwen"
+    }
+  ],
+  "network_model_calls": 0,
+  "approval": "Drafts generated automatically; no publishing or false human approval."
+}
