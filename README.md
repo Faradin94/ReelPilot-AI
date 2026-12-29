@@ -7,16 +7,24 @@
   <img src="https://img.shields.io/badge/Local%20AI-Qwen%202.5-17A673?style=flat-square" alt="Qwen">
   <img src="https://img.shields.io/badge/Speech-Faster--Whisper-4C77C2?style=flat-square" alt="Faster-Whisper">
   <img src="https://img.shields.io/badge/Media-FFmpeg-207A40?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg">
-  <img src="https://img.shields.io/badge/Source-Private-59667A?style=flat-square" alt="Private source">
+  <img src="https://img.shields.io/badge/Version-3.1-17A673?style=flat-square" alt="Version 3.1">
+  <img src="https://img.shields.io/badge/Privacy-Local--first-59667A?style=flat-square" alt="Local-first privacy">
+  <img src="https://img.shields.io/badge/Source-Proprietary-59667A?style=flat-square" alt="Proprietary source">
 </p>
 
-# ReelPilot AI 3.0
+# ReelPilot AI 3.1 — Local AI Studio
 
 **A privacy-first AI video automation studio that transforms long recordings into captioned, ready-to-review short-form video drafts — using local AI inference, without paid API calls.**
 
 Portfolio showcase by [Fardin Awati](https://github.com/Faradin94). AI-assisted project development, real local model inference and verified development tests. Proprietary application source is private.
 
-[Product walkthrough](#product-walkthrough) · [Architecture](#architecture) · [Validation](#verified-development-results) · [Commercial use](#commercial-potential) · [Documentation](#documentation)
+[Visual showcase](#visual-showcase) · [What’s new in 3.1](#whats-new-in-31) · [Product walkthrough](#product-walkthrough) · [Architecture](#architecture) · [Validation](#verified-development-results) · [Documentation](#documentation)
+
+<p align="center">
+  <img src="assets/screenshots/04-export-library-delivery-management.png" alt="ReelPilot AI 3.1 Export Library showing completed captioned vertical reels, MP4 and SRT downloads, delivery manifests, storage size, and bulk deletion controls" width="100%">
+</p>
+
+<p align="center"><em>ReelPilot AI 3.1 Export Library — completed vertical drafts, captions, delivery manifests and storage-aware export management.</em></p>
 
 ## Why ReelPilot?
 
@@ -26,7 +34,67 @@ ReelPilot automates the first-draft workflow while keeping editorial control wit
 
 | Local AI | Controlled automation | Delivery |
 |---|---|---|
-| Faster-Whisper + Qwen | Grounded clip boundaries, validated model output, review/approval | Branded MP4, SRT captions, CSV and JSON |
+| Faster-Whisper + Qwen | Grounded clip boundaries, validated model output, review/approval | Branded MP4, SRT captions, CSV/JSON manifests and local storage management |
+
+
+## Visual showcase
+
+The screenshots below are genuine captures from the ReelPilot AI 3.1 local application. They show the working interface and real project/export state; no interface mockups have been substituted.
+
+### AI Clip Studio — automatic reel generation
+
+Import an authorized long-form video and start the local pipeline from one workspace. ReelPilot coordinates speech recognition, local Qwen analysis and captioned draft rendering without requiring a paid AI API or a manually pasted transcript. The dashboard keeps source status, clip candidates, approvals and exported assets visible throughout the workflow.
+
+**Business value:** creators and editors can move from a long recording to reviewable short-form drafts through one controlled local workflow instead of coordinating separate transcription, analysis, captioning and rendering tools.
+
+<p align="center">
+  <img src="assets/screenshots/01-clip-studio-automatic-reel-generation.png" alt="ReelPilot AI 3.1 Clip Studio showing automatic reel generation, local Qwen and Whisper readiness, source video import, workflow metrics, and an empty clip-candidate review panel" width="100%">
+</p>
+
+### Analysis workspace — transcription and intelligent clip selection
+
+The analysis workspace lets the operator define the channel, audience, content goal, clip duration range and maximum number of candidates. A timestamped transcript can be produced locally or imported, then evaluated using the offline rules engine, a ChatGPT-assisted JSON workflow, or the local Qwen model. Editorial scores are presented as estimates for review—not as predicted views.
+
+**Business value:** audience-aware candidate selection focuses human review on moments that are more likely to be complete, relevant and usable, while explicit duration and quantity controls keep the output aligned with the publishing brief.
+
+<p align="center">
+  <img src="assets/screenshots/02-analysis-workspace-local-transcription.png" alt="ReelPilot AI 3.1 analysis workspace showing audience and content-goal controls, clip duration settings, timestamped transcript input, local transcription, and offline, ChatGPT, and Local AI analysis options" width="100%">
+</p>
+
+### Project and storage management
+
+Version 3.1 makes local workspace housekeeping visible and deliberate. Projects display real filesystem storage measurements, ready status and clip counts. Operators can open a project, select multiple projects, or use individual project actions when storage needs to be reclaimed.
+
+**Business value:** large source videos and generated assets can be audited before deletion, reducing the risk of uncontrolled disk growth while keeping project ownership and cleanup decisions with the operator.
+
+<p align="center">
+  <img src="assets/screenshots/03-project-storage-management.png" alt="ReelPilot AI 3.1 Projects page showing local project storage measurements, clip counts, ready status, multi-selection, bulk deletion, refresh, and individual project actions" width="100%">
+</p>
+
+### Export Library — delivery and export lifecycle management
+
+Completed exports are grouped by batch with progress, total storage size, generated reel previews, duration, caption-cue counts, MP4 downloads, SRT subtitle files and CSV/JSON delivery manifests. Individual reels, selected exports and complete export batches can be managed from the same delivery view.
+
+**Business value:** production teams can review, download, hand over or remove deliverables without searching through unmanaged folders, while manifests preserve a clear record of what was generated.
+
+<p align="center">
+  <img src="assets/screenshots/04-export-library-delivery-management.png" alt="ReelPilot AI 3.1 Export Library showing a completed export batch, generated vertical reel previews, MP4 and SRT downloads, caption counts, file sizes, manifests, and individual and bulk deletion controls" width="100%">
+</p>
+
+## What’s new in 3.1
+
+ReelPilot AI 3.1 focuses on safe local workspace and storage lifecycle management:
+
+- Individual and bulk project deletion.
+- Individual and bulk export deletion.
+- Complete export-batch deletion.
+- Local storage management across projects and exports.
+- Real filesystem storage measurements instead of estimated project sizes.
+- Safe temporary-file cleanup.
+- Permanent-deletion confirmation before destructive actions.
+- Active-processing protection so work in progress is not removed accidentally.
+
+These controls complement the existing local transcription, clip-selection, captioning, rendering, review and delivery workflow. They do not change the product’s local-first privacy model or require a paid AI API.
 
 ## Product walkthrough
 
@@ -35,8 +103,9 @@ ReelPilot automates the first-draft workflow while keeping editorial control wit
 3. Qwen evaluates grounded candidates and generates titles, hooks, captions and editorial reasons.
 4. FFmpeg renders draft reels with synchronized captions and branding.
 5. Review clips in context, refine metadata or trims, approve and deliver.
+6. Audit project/export storage and remove obsolete work through confirmed, processing-aware deletion controls.
 
-> The browser-based interface is implemented. Live dashboard capture was blocked by a local Chromium crash in the showcase environment; the output evidence below is from real application exports, not UI mockups.
+> The interface screenshots above and the generated-reel evidence below come from the real local application and its exports. They are not UI mockups.
 
 ### Actual generated reels
 
@@ -68,7 +137,7 @@ flowchart LR
   I --> J[Delivery]
 ```
 
-The private application uses a browser-based studio, loopback Python HTTP service, local project files and JSON persistence. One background worker manages real processing progress. No remote model fallback, customer database or paid API credentials are required.
+The private application uses a browser-based studio, loopback Python HTTP service, local project files and JSON persistence. One background worker manages real processing progress. Version 3.1 adds filesystem-backed storage measurement and guarded project/export deletion. No remote model fallback, customer database or paid API credentials are required.
 
 ## AI engineering and implementation
 
@@ -82,6 +151,7 @@ The private application uses a browser-based studio, loopback Python HTTP servic
 | Media pipeline | FFmpeg extraction and H.264/AAC rendering; subtitle overlay and export manifests |
 | Privacy controls | Loopback-only service, session token and host/origin validation, local data |
 | Offline execution | Model weights downloaded once; inference on CPU, no charged per-use AI API |
+| Storage lifecycle | Real filesystem measurements, individual/bulk deletion, batch cleanup, confirmation and active-processing protection |
 
 The compact LLM supports low-cost execution rather than guaranteeing editorial quality. Model scores are estimates of editorial suitability, not predictions of engagement.
 
@@ -122,7 +192,7 @@ Target users include podcast producers, agencies, educational teams and independ
 
 | Implemented | Planned or unverified |
 |---|---|
-| Local ASR and LLM, automated draft rendering, timestamped subtitles, fit/crop/square/original formats, branded exports and review | Face-aware reframing, more advanced styles, additional model adapters, authorized publishing integrations |
+| Local ASR and LLM, automated draft rendering, timestamped subtitles, fit/crop/square/original formats, branded exports, review, project/export storage management and guarded deletion | Face-aware reframing, more advanced styles, additional model adapters, authorized publishing integrations |
 | 14 unit and 10 integration checks, end-to-end actual model run and output verification | Windows acceptance, representative real client benchmarks, multilingual validation, production security audit |
 
 ## Documentation
@@ -135,6 +205,7 @@ Target users include podcast producers, agencies, educational teams and independ
 | [Testing and validation](docs/Testing-and-Validation.md) | Measured evidence and limitations |
 | [Commercial use cases](docs/Commercial-Use-Cases.md) | Operating cost and realistic pilot strategy |
 | [Roadmap](docs/Roadmap.md) | Implemented vs future capabilities |
+| [Screenshot index](assets/screenshots/README.md) | Genuine ReelPilot AI 3.1 interface captures and feature descriptions |
 
 ## Developer and intellectual property
 
