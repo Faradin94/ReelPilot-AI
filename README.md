@@ -1,216 +1,161 @@
-<p align="center">
-  <img src="assets/banners/reelpilot-banner.png" alt="ReelPilot AI — Local video intelligence studio" width="100%">
-</p>
+[![ReelPilot AI — Turn a recording into captioned clips locally. A 67.917-second synthetic clip processed locally in 35.55 seconds.](overview-card.svg)](#verified-development-results)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11%2F3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Local%20AI-Qwen%202.5-17A673?style=flat-square" alt="Qwen">
-  <img src="https://img.shields.io/badge/Speech-Faster--Whisper-4C77C2?style=flat-square" alt="Faster-Whisper">
-  <img src="https://img.shields.io/badge/Media-FFmpeg-207A40?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg">
-  <img src="https://img.shields.io/badge/Version-3.1-17A673?style=flat-square" alt="Version 3.1">
-  <img src="https://img.shields.io/badge/Privacy-Local--first-59667A?style=flat-square" alt="Local-first privacy">
-  <img src="https://img.shields.io/badge/Source-Proprietary-59667A?style=flat-square" alt="Proprietary source">
-</p>
+![Python](https://img.shields.io/badge/Python-244C78?style=flat&logo=python&logoColor=white) ![Faster-Whisper](https://img.shields.io/badge/Faster--Whisper-00796B?style=flat) ![Qwen2.5](https://img.shields.io/badge/Qwen2.5-5C4BA4?style=flat) ![FFmpeg](https://img.shields.io/badge/FFmpeg-186443?style=flat&logo=ffmpeg&logoColor=white) ![Local CPU](https://img.shields.io/badge/Local_CPU-173E45?style=flat)
 
-# ReelPilot AI 3.1 — Local AI Studio
+**ReelPilot AI 3.1 turns a long recording into captioned video drafts on a local computer.** An editor can trace each suggestion to the transcript, adjust the cut and approve the result before delivery. The local workflow runs without a paid AI API.
 
-**A privacy-first AI video automation studio that transforms long recordings into captioned, ready-to-review short-form video drafts — using local AI inference, without paid API calls.**
+[Watch the outputs](#actual-generated-reels) · [Studio tour](#visual-showcase) · [Architecture](#architecture) · [Test evidence](#verified-development-results) · [Documentation](#documentation) · [Access](#developer-and-intellectual-property)
 
-Portfolio showcase by [Fardin Awati](https://github.com/Faradin94). AI-assisted project development, real local model inference and verified development tests. Proprietary application source is private.
+[![ReelPilot 3.1 Export Library with vertical previews, batch storage, captions and delivery options](assets/screenshots/04-export-library-delivery-management.png)](assets/screenshots/04-export-library-delivery-management.png)
 
-[Visual showcase](#visual-showcase) · [What’s new in 3.1](#whats-new-in-31) · [Product walkthrough](#product-walkthrough) · [Architecture](#architecture) · [Validation](#verified-development-results) · [Documentation](#documentation)
-
-<p align="center">
-  <img src="assets/screenshots/04-export-library-delivery-management.png" alt="ReelPilot AI 3.1 Export Library showing completed captioned vertical reels, MP4 and SRT downloads, delivery manifests, storage size, and bulk deletion controls" width="100%">
-</p>
-
-<p align="center"><em>ReelPilot AI 3.1 Export Library — completed vertical drafts, captions, delivery manifests and storage-aware export management.</em></p>
+*Export Library · An editor can review the video, download its subtitles and inspect the files generated for a batch.*
 
 ## Why ReelPilot?
 
-An editor repurposing a podcast or interview has to listen through footage, identify complete and compelling moments, prepare subtitles, reframe the video and repeatedly export deliverables. Cloud AI services can add usage costs and require footage to leave the local machine.
+A podcast editor may spend the first pass moving between a transcript, a timeline and an export queue. ReelPilot keeps the original timecodes attached to each suggestion. The editor can go straight to the source and check whether a short clip preserves the speaker’s point.
 
-ReelPilot automates the first-draft workflow while keeping editorial control with the user. Speech recognition produces actual timed transcript cues, a compact local language model evaluates candidate moments, and FFmpeg automatically renders clips and captions.
-
-| Local AI | Controlled automation | Delivery |
+| Editorial task | What the studio prepares | What the editor checks |
 |---|---|---|
-| Faster-Whisper + Qwen | Grounded clip boundaries, validated model output, review/approval | Branded MP4, SRT captions, CSV/JSON manifests and local storage management |
-
-
-## Visual showcase
-
-The screenshots below are genuine captures from the ReelPilot AI 3.1 local application. They show the working interface and real project/export state; no interface mockups have been substituted.
-
-### AI Clip Studio — automatic reel generation
-
-Import an authorized long-form video and start the local pipeline from one workspace. ReelPilot coordinates speech recognition, local Qwen analysis and captioned draft rendering without requiring a paid AI API or a manually pasted transcript. The dashboard keeps source status, clip candidates, approvals and exported assets visible throughout the workflow.
-
-**Business value:** creators and editors can move from a long recording to reviewable short-form drafts through one controlled local workflow instead of coordinating separate transcription, analysis, captioning and rendering tools.
-
-<p align="center">
-  <img src="assets/screenshots/01-clip-studio-automatic-reel-generation.png" alt="ReelPilot AI 3.1 Clip Studio showing automatic reel generation, local Qwen and Whisper readiness, source video import, workflow metrics, and an empty clip-candidate review panel" width="100%">
-</p>
-
-### Analysis workspace — transcription and intelligent clip selection
-
-The analysis workspace lets the operator define the channel, audience, content goal, clip duration range and maximum number of candidates. A timestamped transcript can be produced locally or imported, then evaluated using the offline rules engine, a ChatGPT-assisted JSON workflow, or the local Qwen model. Editorial scores are presented as estimates for review—not as predicted views.
-
-**Business value:** audience-aware candidate selection focuses human review on moments that are more likely to be complete, relevant and usable, while explicit duration and quantity controls keep the output aligned with the publishing brief.
-
-<p align="center">
-  <img src="assets/screenshots/02-analysis-workspace-local-transcription.png" alt="ReelPilot AI 3.1 analysis workspace showing audience and content-goal controls, clip duration settings, timestamped transcript input, local transcription, and offline, ChatGPT, and Local AI analysis options" width="100%">
-</p>
-
-### Project and storage management
-
-Version 3.1 makes local workspace housekeeping visible and deliberate. Projects display real filesystem storage measurements, ready status and clip counts. Operators can open a project, select multiple projects, or use individual project actions when storage needs to be reclaimed.
-
-**Business value:** large source videos and generated assets can be audited before deletion, reducing the risk of uncontrolled disk growth while keeping project ownership and cleanup decisions with the operator.
-
-<p align="center">
-  <img src="assets/screenshots/03-project-storage-management.png" alt="ReelPilot AI 3.1 Projects page showing local project storage measurements, clip counts, ready status, multi-selection, bulk deletion, refresh, and individual project actions" width="100%">
-</p>
-
-### Export Library — delivery and export lifecycle management
-
-Completed exports are grouped by batch with progress, total storage size, generated reel previews, duration, caption-cue counts, MP4 downloads, SRT subtitle files and CSV/JSON delivery manifests. Individual reels, selected exports and complete export batches can be managed from the same delivery view.
-
-**Business value:** production teams can review, download, hand over or remove deliverables without searching through unmanaged folders, while manifests preserve a clear record of what was generated.
-
-<p align="center">
-  <img src="assets/screenshots/04-export-library-delivery-management.png" alt="ReelPilot AI 3.1 Export Library showing a completed export batch, generated vertical reel previews, MP4 and SRT downloads, caption counts, file sizes, manifests, and individual and bulk deletion controls" width="100%">
-</p>
-
-## What’s new in 3.1
-
-ReelPilot AI 3.1 focuses on safe local workspace and storage lifecycle management:
-
-- Individual and bulk project deletion.
-- Individual and bulk export deletion.
-- Complete export-batch deletion.
-- Local storage management across projects and exports.
-- Real filesystem storage measurements instead of estimated project sizes.
-- Safe temporary-file cleanup.
-- Permanent-deletion confirmation before destructive actions.
-- Active-processing protection so work in progress is not removed accidentally.
-
-These controls complement the existing local transcription, clip-selection, captioning, rendering, review and delivery workflow. They do not change the product’s local-first privacy model or require a paid AI API.
+| Find a complete answer | Timestamped speech and ranked excerpts | Context, relevance and where to cut |
+| Prepare social video | Captioned drafts with optional branding | Framing, spelling and subtitle timing |
+| Hand over a batch | MP4, SRT and CSV/JSON delivery records | Approved versions and required files |
 
 ## Product walkthrough
 
-1. Import an authorized long-form recording and define the audience and clip length.
-2. Start the automatic pipeline; local Whisper generates timestamped speech cues.
-3. Qwen evaluates grounded candidates and generates titles, hooks, captions and editorial reasons.
-4. FFmpeg renders draft reels with synchronized captions and branding.
-5. Review clips in context, refine metadata or trims, approve and deliver.
-6. Audit project/export storage and remove obsolete work through confirmed, processing-aware deletion controls.
-
-> The interface screenshots above and the generated-reel evidence below come from the real local application and its exports. They are not UI mockups.
+1. Import an authorized recording and set the audience, channel, target length and number of candidates.
+2. Faster-Whisper transcribes the audio. The application groups word timestamps into caption cues and builds candidate windows.
+3. Qwen scores those windows and suggests titles, hooks and editorial reasons. The application checks the returned IDs and boundaries.
+4. FFmpeg renders draft clips. Review the source, edit trims or metadata, then approve the deliverables.
+5. Download the exports and inspect local storage before removing obsolete work.
 
 ### Actual generated reels
 
-These are the original controlled synthetic spoken-video fixture and actual exported files from the local AI test. They are **not customer footage or designed mockups**.
+**One 67.917-second source produced two vertical drafts.** The source contains synthetic English narration. The frames, MP4 files and subtitles below come from the recorded local test.
 
-| Before: original source | After: two captioned vertical drafts |
+[![Source frame from the synthetic spoken-video test](assets/demo/source-frame.png)](assets/demo/source.mp4)
+
+[Watch the original](assets/demo/source.mp4) · [Read the full transcript](assets/demo/transcript.srt)
+
+| Draft 1 · 38.833 s | Draft 2 · 24.5 s |
 |:---:|:---:|
-| <img src="assets/demo/source-frame.png" width="380" alt="Actual source video frame"> | <img src="assets/demo/reel-01-frame.png" width="155" alt="Actual reel 1 frame with captions"> <img src="assets/demo/reel-02-frame.png" width="155" alt="Actual reel 2 frame with captions"> |
-| [Original source MP4](assets/demo/source.mp4) · 67.917 seconds | [Reel 1 MP4](assets/demo/reel-01.mp4) · [Reel 2 MP4](assets/demo/reel-02.mp4) |
+| <a href="assets/demo/reel-01.mp4"><img src="assets/demo/reel-01-frame.png" width="200" alt="First vertical draft with captions"></a> | <a href="assets/demo/reel-02.mp4"><img src="assets/demo/reel-02-frame.png" width="200" alt="Second vertical draft with captions"></a> |
+| [Watch MP4](assets/demo/reel-01.mp4) · [14 subtitle cues](assets/demo/reel-01.srt) | [Watch MP4](assets/demo/reel-02.mp4) · [10 subtitle cues](assets/demo/reel-02.srt) |
 
-**Caption evidence:** [Full recognized transcript](assets/demo/transcript.srt) · [Reel 1 captions](assets/demo/reel-01.srt) · [Reel 2 captions](assets/demo/reel-02.srt).
+**A detail worth checking.** Draft 1 starts at 28.34 seconds in the source. Open its subtitle file and compare it with the original transcript. The clip uses its own clock, so captions stay aligned after the cut. Both examples use vertical fit to preserve the full source frame.
 
-The test verifies caption timing, output dimensions and retained audio. The examples use vertical fit to preserve all source content; they are not face-tracked crops.
+## Visual showcase
+
+These captures show the local 3.1 application. Select an image to inspect it at full size.
+
+### AI Clip Studio — automatic reel generation
+
+Check model readiness, import footage and track drafts, approvals and exports from the same screen.
+
+[![Clip Studio showing model readiness, video import and candidate review](assets/screenshots/01-clip-studio-automatic-reel-generation.png)](assets/screenshots/01-clip-studio-automatic-reel-generation.png)
+
+### Analysis workspace — transcription and intelligent clip selection
+
+Set a brief and choose local Qwen, offline rules or a separate manual JSON exchange with ChatGPT. The local pipeline has no automatic cloud fallback. Editorial scores help order the review queue. They cannot predict views.
+
+[![Analysis workspace with audience, clip length, transcript and analysis mode controls](assets/screenshots/02-analysis-workspace-local-transcription.png)](assets/screenshots/02-analysis-workspace-local-transcription.png)
+
+### Project and storage management
+
+Inspect measured disk usage, clip counts and project status before selecting work for cleanup.
+
+[![Project list showing file sizes, clip counts, selection and deletion controls](assets/screenshots/03-project-storage-management.png)](assets/screenshots/03-project-storage-management.png)
+
+### Export Library — delivery and export lifecycle management
+
+The [Export Library](assets/screenshots/04-export-library-delivery-management.png) groups drafts by batch. Compare duration, caption counts, preview frames and storage size before handing over files.
+
+## What’s new in 3.1
+
+- Measure project and export sizes directly from the filesystem.
+- Remove individual projects, selected exports or entire batches, and clean up temporary files.
+- Require confirmation for permanent deletion and protect work that is still processing.
 
 ## Architecture
 
-![Local AI workflow](assets/diagrams/architecture.png)
+The browser talks to a Python HTTP service on the same machine. A single worker processes jobs while the interface displays progress. Project state lives in JSON alongside local media. This keeps the setup small and limits concurrent processing.
+
+[![Local studio, inference and media pipeline architecture](assets/diagrams/architecture.png)](assets/diagrams/architecture.png)
 
 ```mermaid
-flowchart LR
-  A[Authorized local video] --> B[FFmpeg audio extraction]
-  B --> C[Faster-Whisper speech recognition]
-  C --> D[Timed transcript and candidate windows]
-  D --> E[Local Qwen evaluator]
-  E --> F[JSON and timestamp validation]
-  F --> G[FFmpeg rendering]
-  G --> H[Draft MP4 and SRT]
-  H --> I[Human review and approval]
-  I --> J[Delivery]
+flowchart TD
+  A["Authorized recording"] --> B["FFmpeg audio extraction"]
+  B --> C["Faster-Whisper timed cues"]
+  C --> D["Candidate windows"]
+  D --> E["Local Qwen ranking"]
+  E --> F{"Valid IDs and timing?"}
+  F -->|No| X["Reject invalid output"]
+  F -->|Yes| G["FFmpeg draft and subtitles"]
+  G --> H["Editor review"]
+  H -->|Approve| I["Deliver MP4, SRT and manifests"]
 ```
-
-The private application uses a browser-based studio, loopback Python HTTP service, local project files and JSON persistence. One background worker manages real processing progress. Version 3.1 adds filesystem-backed storage measurement and guarded project/export deletion. No remote model fallback, customer database or paid API credentials are required.
 
 ## AI engineering and implementation
 
-| Capability | Actual implementation |
-|---|---|
-| Automatic speech recognition | Faster-Whisper, Tiny CPU INT8 tested; word timestamps grouped into cues |
-| Local LLM | Qwen2.5 1.5B Instruct, quantized Q4_K_M GGUF, llama-cpp-python |
-| Prompt engineering and NLP | Audience-aware editorial evaluation of transcript candidate excerpts |
-| Grounding and structured output | Candidate IDs, JSON schema, validated boundaries, score and metadata |
-| Workflow automation | Background jobs, persistent project results, explicit review and approval |
-| Media pipeline | FFmpeg extraction and H.264/AAC rendering; subtitle overlay and export manifests |
-| Privacy controls | Loopback-only service, session token and host/origin validation, local data |
-| Offline execution | Model weights downloaded once; inference on CPU, no charged per-use AI API |
-| Storage lifecycle | Real filesystem measurements, individual/bulk deletion, batch cleanup, confirmation and active-processing protection |
+| Component | Technology | Design choice |
+|---|---|---|
+| Studio | HTML, CSS, JavaScript and Python HTTP | Keep preview, review and job status together on one computer |
+| Speech | Faster-Whisper Tiny, CPU INT8 | Turn speech into timed words and reusable subtitle cues |
+| Ranking | Qwen2.5 1.5B Instruct, Q4_K_M GGUF via llama-cpp-python | Run a compact model locally and constrain selections to known excerpts |
+| Validation | JSON, candidate IDs and time ranges | Catch invalid responses before spending time on a render |
+| Media | FFmpeg and FFprobe | Encode H.264/AAC and verify dimensions, audio and duration |
+| Delivery | MP4, SRT, CSV and JSON | Give editors video, editable captions and a batch manifest |
 
-The compact LLM supports low-cost execution rather than guaranteeing editorial quality. Model scores are estimates of editorial suitability, not predictions of engagement.
+### Privacy and operating limits
+
+After the initial model downloads, the tested local path runs on CPU. The service binds to loopback and checks session tokens, host and origin. The application stores files locally without encrypting them. Use OS permissions and disk encryption for sensitive media. Review authorization separately before sending transcript content to an external service.
 
 ## Verified development results
 
-![Measured test results](assets/diagrams/test-results.png)
+| Recorded check | Passed | Failed | Evidence |
+|---|---:|---:|---|
+| Unit tests · timestamps, overlaps, subtitles and model IDs | 14 | 0 | [Unit log](docs/unit-test-results.txt) |
+| HTTP integration · streaming, approval, persistence, export and request validation | 10 | 0 | [Integration records](docs/integration-test-results.json) |
 
-| Validation | Recorded result |
-|---|---:|
-| Unit tests | 14/14 passed |
-| Integration checks | 10/10 passed |
-| Source duration | 67.917 s |
-| Processing time on build machine | 35.55 s |
-| Timestamped cues | 25 |
-| Controlled-fixture word error rate | 3.61% |
-| Generated draft reels | 2 (38.833 s and 24.5 s) |
-| Export resolution | 720 × 1280 |
-| Network-model calls | 0 in tested inference path |
+[![Development test results on a controlled synthetic recording](assets/diagrams/test-results.png)](assets/diagrams/test-results.png)
 
-**Test scope:** controlled synthetic English speech, Linux CPU build environment, two actual local model runs. These results do not predict real customer accuracy or device performance. Windows setup, multilingual performance, production security and real client acceptance remain unverified. Network-model-call count is based on the tested inference path, not a packet capture.
+In a separate [end-to-end run](docs/real-local-test-results.json), the Linux CPU build machine processed **67.917 seconds in 35.55 seconds**. Faster-Whisper produced 25 cues with a **3.61% word error rate** against 166 reference words. Qwen selected two drafts. FFprobe checked the 720 × 1280 outputs, duration and audio.
 
-[Detailed testing and evidence](docs/Testing-and-Validation.md) · [Unit log](docs/unit-test-results.txt) · [Integration records](docs/integration-test-results.json) · [End-to-end result](docs/real-local-test-results.json)
+These measurements cover synthetic English speech on one machine. The recorded inference path made zero network model calls. This observation comes from the tested path, without a packet capture. The results do not establish performance on customer footage, multilingual audio or other devices. The published checks do not establish coverage of every 3.1 storage control.
 
 ## Technical challenges and solutions
 
-- **Fabricated timestamps:** restrict clip selections to grounded transcript candidates rather than arbitrary model timecodes.
-- **Variable model output:** validate schema, candidate IDs and scores; reject invalid outputs. Duplicate generic titles can fall back to source-grounded phrasing.
-- **Decoder compatibility:** FFmpeg decodes audio to PCM before passing it to the speech model.
-- **Caption synchronization:** use recognized word timings and time-relative SRT captions for each output.
-- **Review integrity:** automatic rendering produces drafts; explicit human approval remains necessary.
-- **Cost and privacy:** CPU-oriented model quantization, no cloud inference or automatic public upload. Local files must still be protected with OS access control and encryption where needed.
+| Risk | Control | Trade-off |
+|---|---|---|
+| A model invents a timecode | Validate candidate IDs, boundaries, schema and scores | Selection quality depends on the original windows |
+| A decoder rejects an audio format | FFmpeg decodes to PCM before transcription | Adds a preprocessing step |
+| Subtitles drift after trimming | Rebase recognized timestamps to the start of each clip | Speech recognition errors still need review |
+| A model repeats generic titles | Fall back to wording from the transcript | An editor may still want a stronger headline |
+| A draft loses important context | Keep editorial approval separate from automatic rendering | A person still checks each cut |
 
 ## Commercial potential
 
-Target users include podcast producers, agencies, educational teams and independent creators. The potential value is a reduced manual first-draft workload and private handling of authorized footage. Local AI API cost is zero per inference call, but hardware, power, storage, review and support still cost money. Validate actual productivity on representative footage before pricing a service.
+Podcast teams could pilot interview highlights, agencies could prepare branded batches, and instructors could turn lectures into short explanations. A useful pilot would compare review time, correction counts and accepted clips on the same footage. Hardware, electricity, storage and human review still carry costs.
 
 ## Implemented vs planned
 
-| Implemented | Planned or unverified |
+| Status | Scope |
 |---|---|
-| Local ASR and LLM, automated draft rendering, timestamped subtitles, fit/crop/square/original formats, branded exports, review, project/export storage management and guarded deletion | Face-aware reframing, more advanced styles, additional model adapters, authorized publishing integrations |
-| 14 unit and 10 integration checks, end-to-end actual model run and output verification | Windows acceptance, representative real client benchmarks, multilingual validation, production security audit |
+| Available in the private application | Local transcription and ranking, captions, fit, fixed crop, square and original formats, branding, approval and storage controls |
+| Next validation | Windows setup, browser acceptance, multilingual speech, customer footage and security review |
+| Proposed | Face-aware framing, additional caption styles, model adapters and permission-based publishing integrations |
 
 ## Documentation
 
-| Document | Focus |
-|---|---|
-| [Business overview](docs/Business-Overview.md) | Problem, customer and product value |
-| [Technical architecture](docs/Technical-Architecture.md) | Components, workflow and security boundaries |
-| [AI engineering](docs/AI-Engineering.md) | Models, quantization, prompts and validation |
-| [Testing and validation](docs/Testing-and-Validation.md) | Measured evidence and limitations |
-| [Commercial use cases](docs/Commercial-Use-Cases.md) | Operating cost and realistic pilot strategy |
-| [Roadmap](docs/Roadmap.md) | Implemented vs future capabilities |
-| [Screenshot index](assets/screenshots/README.md) | Genuine ReelPilot AI 3.1 interface captures and feature descriptions |
+[Business overview](docs/Business-Overview.md) · [Commercial use cases](docs/Commercial-Use-Cases.md) · [Screenshot index](assets/screenshots/README.md)
+
+[Technical architecture](docs/Technical-Architecture.md) · [AI engineering](docs/AI-Engineering.md) · [Testing and validation](docs/Testing-and-Validation.md) · [Roadmap](docs/Roadmap.md)
 
 ## Developer and intellectual property
 
-**Fardin Awati** · [GitHub profile](https://github.com/Faradin94)
+This AI-assisted project shares its test media, results and design publicly. The application source, installers, credentials, model weights and customer data stay outside this repository. Ask for a guided demonstration or a commercial licensing discussion. Third-party models and dependencies retain their own licenses. See [Copyright](COPYRIGHT.md).
 
-This is a public, professional showcase of a private application. No complete source code, installers, model weights, credentials or customer data are distributed here. Authorized demonstrations and commercial licensing discussions are available upon request. Third-party models and dependencies retain their own licenses. See [Copyright](COPYRIGHT.md).
+---
 
-© 2026 Fardin Awati. All rights reserved to the extent applicable.
+[Fardin Awati](https://github.com/Faradin94) · Applied AI engineering · India · [LinkedIn](https://www.linkedin.com/in/mr-fardin-a-47b167175) · [Discuss ReelPilot AI](mailto:fardinawati82@gmail.com?subject=ReelPilot%20AI%20walkthrough)
+
+<sub>© 2026 Fardin Awati. Third-party materials retain their original licenses.</sub>
